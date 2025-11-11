@@ -33,11 +33,35 @@ def fitness(chromosomes, trainData, M=100, operator="+"):
     for args in trainData:
         C = 0
         for i in range(chromAmount):
-            NON_TERMINAL[operator](C, treeToValue(0, "".join(chromosomes[i]), args[0]))
+            trVal = treeToValue(0, "".join(chromosomes[i]), args[0])
+            #print(f"Tr{trVal}")
+            C = NON_TERMINAL[operator](C, trVal)
             fMax.append(M - np.abs(C - args[-1]))
 
     return np.sum(fMax)
 
-pop = initPopulation(6, 3)
+def mutation(chromosome):
+    randomChromeId = np.random.choice(range(0, len(chromosome)))
+    #print(chromosome)
+    headLength = len(chromosome[0][0])
+    tailLength = len(chromosome[0][-1])
+
+    randomId = np.random.choice(range(0, headLength+tailLength))
+    if randomId >= headLength:
+        chromeList = list(chromosome[randomChromeId][-1])
+        chromeList[randomId % tailLength] = "".join(np.random.choice(list(TERMINAL), 1))
+        chromosome[randomChromeId][-1] = "".join(chromeList)
+    else:
+        chromeList = list(chromosome[randomChromeId][0])
+        chromeList[randomId % headLength] = "".join(np.random.choice(list(NON_TERMINAL.keys()) + list(TERMINAL), 1))
+        chromosome[randomChromeId][0] = "".join(chromeList)
+    
+
+
+pop = initPopulation(6, 1)
 for ind in pop:
+    print(ind)
+    print(f"{fitness(ind, train)}/1000")
+    mutation(ind)
+    print(ind)
     print(f"{fitness(ind, train)}/1000")

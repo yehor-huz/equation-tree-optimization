@@ -4,8 +4,6 @@ import operator
 NON_TERMINAL = {"+" : operator.add, "-" : operator.sub, "/" : operator.truediv, "*" : operator.mul}
 TERMINAL = {"A"}
 
-test = "-++*A/*A+AA+AA+AAAAAAAAAAAAAAAAAAAAAAAAA"
-
 #left child = 2*i+1
 #right child = 2*i+2
 #put terminals everywhere
