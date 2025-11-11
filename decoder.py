@@ -9,14 +9,12 @@ test = "-++*A/*A+AA+AA+AAAAAAAAAAAAAAAAAAAAAAAAA"
 #left child = 2*i+1
 #right child = 2*i+2
 #put terminals everywhere
-def tree(id, string, x):
+def treeToValue(id, string, x):
     if string[id] in TERMINAL:
         return x
     left_id = 2*id + 1
     right_id = 2*id + 2
-    result = NON_TERMINAL[string[id]](tree(left_id, string, x), tree(right_id, string, x))
-    return result
-
-print(tree(0, test, 2))
+    result = NON_TERMINAL[string[id]](treeToValue(left_id, string, x), treeToValue(right_id, string, x))
+    return result if result != 0 else 1e-20
 
 
